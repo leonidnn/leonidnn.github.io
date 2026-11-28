@@ -5,7 +5,7 @@
 <link rel="alternate" hreflang="ru" href="ru.html">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Leonid Nekrylov</title>
-<meta name="description" content="Leonid Nekrylov, Robot Learning Engineer. Extended resume: education, experience and projects, skills.">
+<meta name="description" content="Leonid Nekrylov, Junior Robot Learning / Embodied AI Engineer. Extended resume: education, experience and projects, skills.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -31,13 +31,18 @@
 <div class="cv-head">
   <div>
     <h1>Leonid Nekrylov</h1>
-    <p class="lead" style="margin:10px 0 20px;font-size:21px;color:var(--ink)">Robot Learning Engineer</p>
+    <p class="lead" style="margin:10px 0 20px;font-size:21px;color:var(--ink)">Junior Robot Learning / Embodied AI Engineer</p>
     <p class="contacts">
       <span>Moscow</span>
       <a href="mailto:nekrylov.ln@phystech.edu">nekrylov.ln@phystech.edu</a>
       <a href="https://t.me/leonid_n_n">t.me/leonid_n_n</a>
       <a href="https://github.com/leonidnn">github.com/leonidnn</a>
     </p>
+    <div class="cv-summary">
+      <p>I have experience with PyTorch, reinforcement learning, robot simulation (Isaac Sim, MuJoCo), and ROS2, as well as commercial ML development at Sber.</p>
+      <h2>What I can contribute</h2>
+      <p>I run end-to-end R&amp;D projects and turn ideas from research papers into working prototypes. I set up simulations, organize data collection in them, and train policies with limited GPU resources.</p>
+    </div>
     <div class="projlink" style="margin-top:22px"><a class="go" href="Nekrylov_CV_en.pdf" download>↓ Download CV as PDF</a></div>
   </div>
   <div class="photo"><img src="media/photo.jpg" alt="Leonid Nekrylov" onerror="this.parentNode.remove()"></div>
@@ -97,21 +102,21 @@
     <div class="entry-head"><div class="l1"><h3>UNITAS: investigating a 3D World-Action Model for robotic manipulation</h3><span class="date">November 2026 — present</span></div><div class="l2"><span>Research project</span></div></div>
     <div class="unitas-hero">
       <p class="unitas-eyebrow">UNITAS / 3D WORLD-ACTION MODEL</p>
-      <h3>How a robot moves.<br>What happens next.</h3><p class="unitas-intro">UNITAS can choose robot actions and predict how objects move. I ran it in LIBERO, tested it under different lighting, then tried it on my own video of a hand and a mug.</p>
+      <h3>UNITAS experiments</h3><p class="unitas-intro">I tested UNITAS on a mug placement task in LIBERO under normal and dim lighting. Then I gave the model the start of a video I recorded and compared its one-second prediction with the rest of the clip.</p>
       <div class="unitas-facts"><span>1.7B parameters</span><span>40 LIBERO episodes</span><span>1-second prediction</span></div>
       <div class="unitas-videos"><figure><div class="unitas-video-label">Normal lighting</div><video controls muted loop playsinline preload="metadata" aria-label="Normal lighting"><source src="media/unitas/libero-baseline.mp4" type="video/mp4"></video></figure><figure><div class="unitas-video-label">Dim lighting</div><video controls muted loop playsinline preload="metadata" aria-label="Dim lighting"><source src="media/unitas/libero-dim.mp4" type="video/mp4"></video></figure></div><p class="unitas-caption">The robot puts a white mug on a plate under normal and dim lighting. Both episodes start from the same state and use the fine-tuned model.</p>
       <div class="unitas-actions"><a href="https://github.com/leonidnn/unitas-wam-evaluation">See the code ↗</a><a href="#unitas-results">Experimental results ↓</a></div>
     </div>
     <h3>My contribution</h3><ul class="bullets"><li>Deployed UNITAS, a model for generating robot actions and predicting object motion in 3D.</li><li>Compared two released checkpoints in LIBERO under normal and dim lighting, using the same initial states and recording how long the model took to respond.</li><li>Added episode recording so I could replay a run in MuJoCo on a laptop and inspect it from any angle without running the network again.</li><li>Prepared my own video for the model using LLM-estimated depth, then overlaid its predicted trajectories on frames it had not seen.</li></ul>
-    <h3 id="unitas-results">01 / How the robot did</h3><p class="read">I tested two released checkpoints, fine-tuned and scratch, under normal and dim lighting. In each of the four runs, the robot started from the same ten states and had to put the white mug on the plate.</p>
+    <h3 id="unitas-results">LIBERO results</h3><p class="read">I compared two released checkpoints, fine-tuned and scratch, under normal and dim lighting. In each series, the robot had to place a white mug on a plate from the same ten initial states.</p>
     <div class="tablewrap"><table><thead><tr><th scope="col">Checkpoint</th><th scope="col">Lighting</th><th scope="col">Successful episodes</th><th scope="col">Median Policy.act</th></tr></thead><tbody><tr><td>Fine-tuned</td><td>Normal lighting</td><td><strong>10/10</strong></td><td>1.47 s</td></tr><tr><td>Fine-tuned</td><td>Dim lighting</td><td><strong>10/10</strong></td><td>1.49 s</td></tr><tr><td>Scratch</td><td>Normal lighting</td><td><strong>10/10</strong></td><td>1.49 s</td></tr><tr><td>Scratch</td><td>Dim lighting</td><td><strong>10/10</strong></td><td>1.46 s</td></tr></tbody></table></div>
-    <p class="unitas-note">The robot succeeded in all 40 episodes. That covers one task and ten initial states, so it is too early to draw conclusions about LIBERO as a whole. The checkpoints also use different history and prediction lengths: 20 steps for fine-tuned, 30 for scratch. Pretraining alone cannot explain any differences. Timing was measured in separate sessions and provides only a rough comparison.</p>
-    <h3>02 / One episode, multiple viewpoints</h3><p class="read">A video leaves you with one camera angle. I also save the scene and its states, so I can open the run in MuJoCo, rotate the camera, pause, and inspect individual frames. Playback needs neither the UNITAS weights nor another model run.</p><figure class="media"><img class="zoom light" src="media/unitas/replay.png" alt="The beginning, middle, and end of one recorded episode. The main camera is above; a side view of the same moments is below. Figure labels are in Russian." loading="lazy"><figcaption>The beginning, middle, and end of one recorded episode. The main camera is above; a side view of the same moments is below. Figure labels are in Russian.</figcaption></figure>
-    <h3>03 / Trying my own video</h3><p class="read">After the simulation, I tried my own recording of a hand holding a mug near a table. I prepared depth and camera estimates along with the hand’s motion history from RGB frames. UNITAS received the start of the recording and predicted the next second. I watched the continuation only after saving its prediction.</p>
-    <ol class="unitas-pipeline"><li><span>01</span>RGB and hand history</li><li><span>02</span>Estimated depth</li><li><span>03</span>UNITAS SceneFlow</li><li><span>04</span>Held-out frames</li></ol>
+    <p class="unitas-note">The robot succeeded in all 40 episodes of this one task. The fine-tuned model used 20 steps each for history and prediction, while the scratch model used 30. Both pretraining and window length varied between checkpoints. I measured inference time in separate sessions.</p>
+    <h3>Episode replay in MuJoCo</h3><p class="read">I save the scene and simulator states so I can replay an episode in MuJoCo on a laptop, pause on any frame, and change the viewpoint. The recording has everything needed for replay.</p><figure class="media"><img class="zoom light" src="media/unitas/replay.png" alt="The beginning, middle, and end of one recorded episode. The main camera is above; a side view of the same moments is below. Figure labels are in Russian." loading="lazy"><figcaption>The beginning, middle, and end of one recorded episode. The main camera is above; a side view of the same moments is below. Figure labels are in Russian.</figcaption></figure>
+    <h3>Prediction from my own video</h3><p class="read">I recorded a hand holding a mug near a table. From the opening RGB frames I estimated depth, camera parameters, and hand positions, then passed them to UNITAS. I opened the held-out frames after saving the prediction.</p>
+    <ol class="unitas-pipeline"><li><span>01</span>RGB and hand positions in the input frames</li><li><span>02</span>Depth estimation</li><li><span>03</span>UNITAS SceneFlow</li><li><span>04</span>Held-out frames</li></ol>
     <figure class="media"><img class="zoom light" src="media/unitas/prediction-vs-heldout.png" alt="Held-out RGB frames on the left, projected predictions on the right. Cyan points correspond to the initially green mug region; pink points represent the gripper. The final pair compares a +1.00 s prediction with a frame at about +0.95 s. Figure labels are in Russian." loading="lazy"><figcaption>Held-out RGB frames on the left, projected predictions on the right. Cyan points correspond to the initially green mug region; pink points represent the gripper. The final pair compares a +1.00 s prediction with a frame at about +0.95 s. Figure labels are in Russian.</figcaption></figure>
-    <div class="grid2 unitas-inputs"><figure class="media"><img class="zoom light" src="media/unitas/depth.png" alt="Depth estimated from RGB rather than measured with a sensor. White regions remain unknown. Figure labels are in Russian." loading="lazy"><figcaption>Depth estimated from RGB rather than measured with a sensor. White regions remain unknown. Figure labels are in Russian.</figcaption></figure><figure class="media"><img class="zoom light" src="media/unitas/hand-history.png" alt="Hand history in three input frames. Hidden joints are inferred. Figure labels are in Russian." loading="lazy"><figcaption>Hand history in three input frames. Hidden joints are inferred. Figure labels are in Russian.</figcaption></figure></div>
-    <div class="unitas-finding"><h4>What happened</h4><p>UNITAS accepted the prepared data and produced a prediction. The projected mug points visually line up with the mug in the selected held-out frames. But the mug barely moves during that second: the hand neither lifts nor carries it. The model preserved a nearly still scene; predicting substantial movement remains to be tested.</p><p class="small muted">Without measured depth or true 3D trajectories to compare against, I could not calculate 3D ADE/FDE or assess manipulation success. This one clip also cannot tell us whether an error comes from the model or from the data I prepared.</p></div>
+    <div class="grid2 unitas-inputs"><figure class="media"><img class="zoom light" src="media/unitas/depth.png" alt="Depth estimated from RGB rather than measured with a sensor. White regions remain unknown. Figure labels are in Russian." loading="lazy"><figcaption>Depth estimated from RGB rather than measured with a sensor. White regions remain unknown. Figure labels are in Russian.</figcaption></figure><figure class="media"><img class="zoom light" src="media/unitas/hand-history.png" alt="Hand positions in three input frames. During input preparation, joints obscured by the mug were estimated from the visible parts of the hand. Figure labels are in Russian." loading="lazy"><figcaption>Hand positions in three input frames. During input preparation, joints obscured by the mug were estimated from the visible parts of the hand. Figure labels are in Russian.</figcaption></figure></div>
+    <div class="unitas-finding"><h4>Comparison with the held-out frames</h4><p>The projected points line up with the visible part of the mug in the selected frames. The mug barely moves during that second. A different clip is needed to test whether the model predicts a lift or a transfer.</p><p class="small muted">Calculating 3D ADE/FDE would require measured depth and ground-truth 3D trajectories. Here I compared the projections with the video frames.</p></div>
 </article>
 
   <!-- PET OR THREAT -->
@@ -130,8 +135,8 @@
       <video src="media/pet/en/hero_loop.mp4" poster="media/pet/en/feint.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Two strangers try a feint on the dog"></video>
     </figure>
 
-    <h3>What the dog does</h3>
-    <p class="read">Four needs (energy, social, curiosity, territory), three emotions and what the dog sees and hears decide its mode ten times a second. Pick a mode to watch a clip.</p>
+    <h3>Behaviour modes</h3>
+    <p class="read">The robot selects a mode ten times a second based on its needs, emotional state, and sensor input. Select a mode to watch a recording.</p>
     <div class="tabs" id="modetabs" role="tablist" aria-label="Modes"></div>
     <div class="mode-view">
       <video id="modevideo" muted loop playsinline autoplay preload="metadata"></video>
@@ -145,22 +150,22 @@
       <div class="lvl">
         <div class="tag-l"><b>1. Perception</b>500 times a second</div>
         <div>
-          <h4>What the dog sees, hears and feels</h4>
-          <p>MuJoCo computes the physics, and people in the room walk according to a pre-written script. The dog does not get a ready-made picture of the world. It sees only what falls into its 240° field of view, with noise, and does not see anything hidden behind a wall or another person. It hears bangs and footsteps within 4 m. It feels touch in five body zones and tells a stroke from a pat or a shove.</p>
+          <h4>Sensors and perception</h4>
+          <p>MuJoCo simulates the physics while people in the room follow a script. The camera has a 240° field of view with noise and occlusion. The robot hears bangs and footsteps within 4 m and detects touch on five areas of its body. It distinguishes strokes, pats, and shoves.</p>
           <p class="why">Touch took some work. People’s hands in simulation are infinitely stiff, and the very first stroke pressed the dog into the floor with 5 kN. I had to make a hand that yields and settles at about 8 N, like a real palm.</p>
         </div>
       </div>
-      <div class="pass">The brain receives a <b>perception snapshot</b>: where everyone is as far as the dog knows, what it heard, where it was touched.</div>
+      <div class="pass">The mode selector receives <b>sensor observations</b> about people in the room, sounds, and touch.</div>
 
       <div class="lvl">
         <div class="tag-l"><b>2. Decisions</b>10 times a second</div>
         <div>
-          <h4>What to do right now</h4>
-          <p>The dog has four needs: energy, social contact, curiosity and a sense of territory. They change over time and with events: play makes the dog tired, it misses its owner when alone, a new object makes it curious. On top of the needs there are three emotions: arousal, contentment and fear.</p>
-          <p>For each mode the brain computes a single number, how appropriate that mode is right now. The mode with the highest number wins. To keep the dog from flipping between two modes, the current mode gets a small head start and a minimum time it must stay in. Reflexes, meaning a startle, a shove or a fall, interrupt anything. Inside the chosen mode a step-by-step routine runs: for sleep, walk to the bed, turn round, lie down and curl up.</p>
-          <p class="why">Why not a state machine or a neural network. A state machine with seven modes turns into a web of transitions, and it is hard to express “tired, but someone is at the door”. Reinforcement learning would need a reward for dog-likeness, and there is no such thing. Scoring appropriateness solves both problems and also explains every decision. Here is a real line from the log:</p>
+          <h4>Mode selection</h4>
+          <p>The mode selector tracks energy, social contact, curiosity, and territorial drive. Playing uses energy, and unfamiliar objects increase curiosity. The selector also tracks arousal, contentment, and fear.</p>
+          <p>The selector scores each mode and picks the highest one. A small bonus and a minimum duration keep the active mode from switching too often. A startle, shove, or fall can interrupt any mode. Each mode has its own routine. To sleep, the robot walks to the bed, turns around, lies down, and curls up.</p>
+          <p class="why"><strong>Why I score each mode</strong><br>The robot can be tired and hear someone at the door at the same time. Mode scores let both signals contribute to the decision. The log shows which factors drove the choice.</p>
           <code class="logline">hold the line: sentry 1.07 (threat 1.00, territorial 0.98) &gt; idle 0.12</code>
-          <p class="why">An example of a subtlety. The robot walks half as fast as a person, so the dog starts guarding as soon as a stranger could reach the target within 8 seconds, rather than when the stranger comes within some distance. Otherwise it simply does not make it in time.</p>
+          <p class="why"><strong>When the robot starts guarding</strong><br>The robot walks at half a person’s speed. In simulation it uses the time a person would need to reach the point. It starts moving when eight seconds remain.</p>
         </div>
       </div>
       <div class="pass">The body receives an <b>intent</b>: where to go or which pose to take, where to look, whether to bark or growl.</div>
@@ -168,7 +173,7 @@
       <div class="lvl">
         <div class="tag-l"><b>3. Body</b>50 times a second</div>
         <div>
-          <h4>How to carry it out</h4>
+          <h4>Motion control</h4>
           <p>Walking and getting up after a fall are driven by pretrained neural RL policies for the Go1 from the open project mjx-go1-getup. Sit, lie down, bow and shake off are predefined poses. Tail, neck and breathing run constantly in the background and show emotions: joy lifts the tail, fear tucks it in.</p>
           <p class="why">I did not write my own gait, because the project is about behaviour, not walking. I tested the pretrained policies separately: no falls over 15 commands of 30 seconds each, and a successful get-up in 90% of 40 falls. Porting uncovered details that made the robot fall within the first second, for example an extra input normalization that was not used in training. I never blend poses and walking: the policy authors measured that blending raised the fall rate from 8% to 38–74%. A shove is also caught by the walk policy: it steps to recover, while a frozen pose simply falls over.</p>
         </div>
@@ -178,7 +183,7 @@
     <p class="read" style="margin-top:20px"><b>The key point of this design.</b> The brain knows nothing about the simulator. It receives a perception snapshot and gives back an intent. The same decision module runs in a simplified test environment. Adapting it to another robot requires replacing the low-level controller and supplying perception data through the same interface.</p>
 
     <h3>Metrics</h3>
-    <p class="read small muted">All scenarios are deterministic. Each runs twice, with emotions and with affect frozen at neutral. A separate test over 20 seeds, 72 minutes of simulation, 0 falls.</p>
+    <p class="read small muted">All scenarios are deterministic. Each runs twice, with emotions and with affect frozen at neutral. A separate test across 20 random seeds logged zero falls in 72 minutes of simulation.</p>
     <div class="tablewrap">
       <table>
         <thead><tr><th>Scenario</th><th>What it tests</th><th>With emotions</th><th>Without emotions</th></tr></thead>
@@ -233,14 +238,14 @@
         <figcaption>The trained agent chooses where and at what angle to grasp from a top-down image. The arm moves from its home pose, grasps the can and lifts it.</figcaption>
       </figure>
       <div>
-        <p><b>Task.</b> One of three objects lies on the table, a juice carton, a can or a bag of chips. A camera takes a top-down image, the agent decides where and at what angle to grasp, and the arm grasps from above and lifts. Success means lifting by 10 cm and holding for 1 s.</p>
+        <p>A carton, a can, or a bag of chips sits on the table. The agent picks a grasp point and angle from a top-down image. A grasp succeeds if the arm lifts the object by 10 cm and holds it for one second.</p>
         <p>Every episode is randomized. The object, its position on the table, rotation from 0 to 360° and pose all change, the carton stands or lies, the chips face up or down.</p>
         <p class="muted small">Everything happens in simulation. Full arm approach means the arm travels from its home pose using my planner instead of being teleported to the object, as in the fast training environment.</p>
       </div>
     </div>
 
     <h3>How the agent works</h3>
-    <p class="read">A Q-map following Zeng et al. 2018, Visual Pushing-Grasping, with a much simpler network. An episode is a single step, so training reduces to Q-learning with a horizon of one. After each attempt we know whether the grasp succeeded, and the network output at that cell is pulled towards 1 or 0.</p>
+    <p class="read">The agent uses a simpler network to build a Q-map based on Zeng et al. (2018), Visual Pushing-Grasping. Each episode consists of one attempt, so the target for the chosen cell is 1 for a successful grasp and 0 otherwise.</p>
     <div class="flow" aria-label="Agent pipeline">
       <div class="node"><b>RGB-D camera</b><span>top-down image, depth only</span></div>
       <div class="arrow">→</div>
@@ -286,7 +291,7 @@
         </tbody>
       </table>
     </div>
-    <p class="read small muted" style="margin-top:10px">The agent nearly matched the baseline, 90–95% versus 100%, with overlapping intervals. The baseline is hand-written, while the agent learned where and at what angle to grasp on its own.</p>
+    <p class="read small muted" style="margin-top:10px">The agent nearly matched the baseline, 90–95% versus 100%, with overlapping intervals. The rule-based baseline uses fixed rules to choose the grasp point and angle. The agent learns both from the outcomes of its attempts.</p>
 
     <h3>The rendering artefact</h3>
     <div class="grid2">
@@ -326,7 +331,7 @@
     <div class="grid2" style="align-items:center">
       <div class="read">
         <p>Nobody could grasp the original chips bag, not even the oracle, because it is wider than the gripper opening. I shrank the bag to 6×2×8.7 cm. The oracle grasps it 18 times out of 18, the old agent without fine-tuning 42% of the time.</p>
-        <p>I compared six fine-tuning approaches under the same budget of 6,400 attempts, about 5 hours on a 2080 Ti, followed by 64 attempts per object. Hypotheses were written down before the results came in.</p>
+        <p>I compared six fine-tuning approaches under the same budget of 6,400 attempts, about 5 hours on an RTX 2080 Ti. Hypotheses were written down before the results came in.</p>
       </div>
       <figure class="media"><img class="zoom" src="media/grasp/chips-ok.webp" alt="The agent grasps the smaller chips bag" loading="lazy"><figcaption>The variant with two networks and a switch grasping the smaller chips in the final evaluation.</figcaption></figure>
     </div>
@@ -341,8 +346,8 @@
     <div class="chart" id="clchart"></div>
     <div class="legend"><span><i style="background:var(--c3)"></i>chips, new object</span><span><i style="background:var(--c1)"></i>carton</span><span><i style="background:var(--c2)"></i>can</span><span class="muted">Whiskers show the 95% interval. Hover over a bar for the numbers.</span></div>
 
-    <p class="read">The best tested balance between learning the new object and preserving performance on previous objects was achieved by two networks switched by object type: 88% on the bag and 95% on each previous object. This is a comparison within the tested setups, not a claim of statistical superiority.</p>
-    <p class="note">FiLM with an object code and replay with 20% old objects in training keep all three objects at 88–94%, on par with two separate networks. Without old objects in training, as in naive fine-tuning and adapters, forgetting is severe and fast. One seed and 64 attempts per object, the intervals of the top three variants overlap.</p>
+    <p class="read">Switching between two networks by object type yielded an 88% success rate on the bag and 95% on each previous object. I trained each variant once and ran 64 attempts per object. The intervals of the top three variants overlap.</p>
+    <p class="note">FiLM with an object code and fine-tuning with 20% replay scored 88–94% across all three objects. Performance on previous objects dropped quickly with naive fine-tuning and with adapters.</p>
 
     <h4 style="margin-top:28px">Hypotheses and outcomes</h4>
     <details><summary>Naive fine-tuning will learn chips fastest but forget the old objects <span class="tag">partly</span></summary><div>Best on chips, 95%, and forgetting was instant. By 800 attempts the carton was at 12 of 32 and the can at 7 of 32. But the prediction that the standing carton would barely suffer was wrong. In the end the carton dropped more than the can, 39% versus 56%.</div></details>
@@ -375,7 +380,7 @@
     <div class="projlink" style="margin-top:-8px"><a class="go" href="https://github.com/leonidnn/hybrid-solver">▶ See the code</a><a class="url" href="https://github.com/leonidnn/hybrid-solver">github.com/leonidnn/hybrid-solver</a></div>
     <ul class="bullets">
       <li>Developed a mathematical problem solver that verifies answers and abstains from returning a result when verification fails.</li>
-      <li>Applied the principle of moving from a Monte Carlo algorithm to a Las Vegas algorithm (an analogy with the ZPP class): an answer is returned only when three independent methods agree — language-model reasoning, exact computation in SymPy, and numerical verification.</li>
+      <li>The solver returns an answer if at least two methods produce results, all returned results agree, and one comes from exact computation in SymPy.</li>
     </ul>
 
     <div class="more-head">More</div>
@@ -385,8 +390,8 @@
     </div>
 
     <h3>The idea</h3>
-    <p class="read">A language model solving a problem behaves like a Monte Carlo probabilistic algorithm. It always gives an answer, but sometimes a wrong one, and a wrong answer looks just as confident as a right one. For a learning tool this is the worst case: a student cannot check the answer, and an error is presented as truth.</p>
-    <p class="read">Complexity theory has the class ZPP, problems solved by a Las Vegas algorithm. The analogy with Las Vegas algorithms motivates the project: verify the result and abstain when verification fails. This is neither a proof of ZPP membership nor a zero-error guarantee; agreement between methods is used to check the answer.</p>
+    <p class="read">An educational solver needs to check its answers. Students may still be learning how to verify a solution generated by a language model.</p>
+    <p class="read">The idea of withholding an answer when a check fails comes from Las Vegas algorithms. Comparing results helps catch errors before the solver answers.</p>
 
     <h3>How it works</h3>
     <div class="flow" aria-label="Solver pipeline">
@@ -400,7 +405,7 @@
       <div class="arrow">→</div>
       <div class="node"><b>Comparison</b><span>matching answers with an exact computation; otherwise, abstain</span></div>
     </div>
-    <p class="read">Three methods run in parallel without seeing each other’s answers: language-model reasoning, exact computation in SymPy, and numerical verification. These are independent runs, not statistically independent sources: the same model can misinterpret the problem in the same way across all methods. Agreement reduces the risk of an error but does not eliminate it.</p>
+    <p class="read">Language-model reasoning, exact computation in SymPy, and a numerical check run in parallel. Each gets the problem without the other methods’ answers. The same model can misread the problem in the same way across all three runs, producing answers that agree for the wrong problem.</p>
     <p class="read">Answers are compared in SymPy: √109, <code>sqrt(109)</code> and 10.4403065 count as one answer, and the order of roots does not matter. If code crashes, the model fixes it once from the error message, still without seeing the other methods’ answers.</p>
 
     <h3>When an answer is given</h3>
@@ -408,7 +413,7 @@
       <table>
         <thead><tr><th>Situation</th><th>What the user sees</th></tr></thead>
         <tbody>
-          <tr class="hl"><td>Of the three methods, at least two returned answers; all returned answers agree and include an exact computation</td><td>The answer and a drawing</td></tr>
+          <tr class="hl"><td>At least two methods returned answers, all returned answers agree, and one came from exact computation</td><td>The answer and a drawing</td></tr>
           <tr><td>Methods gave different answers</td><td>“Could not get a reliable answer”</td></tr>
           <tr><td>Only one method answered</td><td>“Could not get a reliable answer”, nothing to confirm it with</td></tr>
           <tr><td>A proof problem</td><td>The solution is marked as unverified</td></tr>
@@ -418,11 +423,11 @@
     <p class="read small muted" style="margin-top:10px">The solver never picks the “more likely” of disagreeing answers.</p>
 
     <h3>Drawings from the computation</h3>
-    <p class="read">In geometry problems the exact-solution code not only computes the answer but also outputs the figure in coordinates, and the server renders it as SVG. The drawing is the same configuration the code computed the answer on, so if the code misread the problem, it shows in the picture. For calculus problems it plots functions and shaded regions.</p>
+    <p class="read">For geometry problems, the server renders an SVG diagram from the coordinates computed by the solution code. The diagram shows whether the configuration used in the computation matches the problem. For calculus problems, the server plots functions and highlights the relevant regions.</p>
 
     <h3>Experiments and limitations</h3>
-    <p class="read">Answer-verification quality is evaluated on three problem sets with reference answers: school problems from Russian MATH-500, university problems from U-MATH and olympiad problems from OlympiadBench. The main metrics are the accuracy of given answers and coverage, how often the solver answers at all. For comparison, the same model is scored without the cross-check, like an ordinary chatbot.</p>
-    <p class="read muted small">There is no strict zero-error guarantee: one model produces all methods, and if it misreads the problem the same way, the methods can agree on a wrong answer. Next steps are different models for different methods and a rerun on disagreement.</p>
+    <p class="read">I evaluate the solver on Russian-language school problems from MATH-500, university problems from U-MATH, and olympiad problems from OlympiadBench. I measure accuracy among the answers it returns and the share of problems it answers. For comparison, I run the same model without cross-checking.</p>
+    <p class="read muted small">Next I want to test using a different model for each method and rerunning the computation when the answers disagree.</p>
   </article>
 
   <!-- COOL DEAL -->
@@ -443,7 +448,8 @@
       <img class="zoom light" src="media/cooldeal-jacket.jpg" alt="Cool Deal, cooled workwear for hot production sites" loading="lazy">
       <figcaption>Cooled workwear for hot production sites, the offer for factories. In Russian.</figcaption>
     </figure>
-    <p class="read">The system was first built for motorcyclists, then the project moved to cooled workwear for hot workshops. Inside is compressor cooling with thermoelectric subcooling in a fire-safe design. The team completed the Phystech.Idea accelerator, the project ranked #956 in the 2024 “Top 1000 University Startups”, and MIPT issued a letter of support.</p>
+    <p class="read">We built the first prototype for motorcyclists, then switched to cooled workwear for hot workshops. A compressor circuit provided the main cooling, with a thermoelectric module for additional cooling. We accounted for fire safety requirements in the design.</p>
+    <p class="read">The team completed the Phystech.Idea accelerator. The project placed 956th in the 2024 Top 1000 University Startups ranking and received a letter of support from MIPT.</p>
 
     <h3>Letter of intent from IEK Group</h3>
     <div class="grid2" style="align-items:start">
@@ -530,8 +536,8 @@ const MODES_DATA = [
   ['Sleep', 'sweet_dreams', 'Rest', 'Low energy, especially after the lights go off. Walk to the bed, turn round, lie down and curl up. A bang during sleep causes a startle.'],
   ['Curiosity', 'curious', 'Explore', 'A new object. The dog sneaks up with its head low, sniffs, noses it. Familiarity grows while exploring and fades over minutes.'],
   ['Reflexes', 'reflexes', 'Startle, Stagger, Get-up', 'A bang makes the dog flinch, weaker with each repetition. From a shove it steps to recover through the walk policy. After a fall the get-up policy takes over, then a stance and a shake-off.'],
-  ['Brain', 'mind', 'explainability', 'Every tick is logged with the scores of all modes and the two main factors behind the winner.'],
-  ['Through the dog’s eyes', 'pov', 'perception', 'A head-mounted camera. Vision works as a sensor model with a 240° field of view, occlusion, noise and dropouts. The brain never reads simulator state directly.'],
+  ['Decision log', 'mind', 'mode selection', 'Each update records all mode scores and the two factors that contributed most to the decision.'],
+  ['Through the dog’s eyes', 'pov', 'perception', 'A head-mounted camera. Vision works as a sensor model with a 240° field of view, occlusion, noise and dropouts. The mode selector works from simulated sensor readings.'],
   ['With and without emotions', 'with_without', 'comparison', 'The same scenario with and without emotions. Without them the dog does not startle, whines less, greets its owner with half the energy and is slightly slower to its post.'],
   ['A day in the life', 'day', '3.5 minutes', 'No script for modes, 10 mode switches, 7 different modes, 0 falls.'],
 ];

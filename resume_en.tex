@@ -3,6 +3,7 @@
 \usepackage{polyglossia}
 \setdefaultlanguage{english}
 \setmainfont{DejaVu Sans}
+\setmonofont{DejaVu Sans Mono}
 \usepackage{geometry}
 \geometry{left=1.5cm,right=1.5cm,top=1.5cm,bottom=1.5cm}
 \usepackage{enumitem}
@@ -10,7 +11,7 @@
 \usepackage{xcolor}
 \definecolor{linkbtn}{HTML}{1F5FD6}
 \usepackage{hyperref}
-\hypersetup{colorlinks=true,linkcolor=black,urlcolor=linkbtn,pdftitle={CV - Leonid Nekrylov}}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=linkbtn,pdftitle={CV - Leonid Nekrylov - VLA/RL}}
 \titleformat{\section}{\large\bfseries}{}{0em}{}[\titlerule]
 \titlespacing{\section}{0pt}{1ex}{1ex}
 \setlength{\parindent}{0pt}
@@ -26,98 +27,96 @@
 \begin{document}
 \pagestyle{empty}
 \begin{center}
+
 {\LARGE \textbf{Leonid Nekrylov}}
+
 \vspace{0.1cm}
 
-{\large Junior Robot Learning / Embodied AI Engineer}
+{\large Robot Learning Engineer: RL, VLA, and Simulation}
+
 \vspace{0.2cm}
 
 Moscow, Russia |
-\href{mailto:nekrylov.ln@phystech.edu}{nekrylov.ln@phystech.edu}
-\\
-\href{https://t.me/leonid_n_n}{t.me/leonid\_n\_n}
+\href{mailto:nekrylov.ln@phystech.edu}{nekrylov.ln@phystech.edu} |
+\href{https://t.me/leonid_n_n}{t.me/leonid\_n\_n} |
+\href{https://leonidnn.github.io/}{leonidnn.github.io}
+
 \end{center}
 
-I have experience with PyTorch, reinforcement learning, robot simulation (Isaac Sim, MuJoCo), and ROS2, as well as commercial ML development at Sber.
+\section*{Projects and Experience}
 
-\smallskip
-\textbf{What I can contribute}\par
-I run end-to-end R\&D projects and turn ideas from research papers into working prototypes. I set up simulations, organize data collection in them, and train policies with limited GPU resources.
-
-\section*{Education}
-\textbf{Moscow Institute of Physics and Technology (MIPT)} \hfill \textit{2023 -- 2027} \\
-\textit{BSc, Phystech School of Applied Mathematics and Computer Science} \hfill Dolgoprudny, Russia \\
-Major: Applied Mathematics and Physics
-
-\subsection*{Relevant courses}
-\vspace{0.1cm}
+\entry{MIPT Center for Cognitive Modeling, Dmitry Yudin's Group}{November 2026 -- present}{Researcher in VLA and World Action Models for robotic manipulation}{Dolgoprudny, Russia}
+\projlink{https://github.com/leonidnn/unitas-wam-evaluation}{UNITAS: See the code}{github.com/leonidnn/unitas-wam-evaluation}
 \begin{itemize}[leftmargin=*,nosep]
-\item \textbf{Optimization and ML:} Year-long course on optimization methods in ML (D. Merkulov), Machine Learning 1 (R. Neychev), LLMs (Giraffe AI).
-\item \textbf{Reinforcement Learning:} Self-studied UC Berkeley CS285 (\textit{Deep Reinforcement Learning}, Sergey Levine).
-\item \textbf{Mathematics:} Probability Theory, Stochastic Processes, Mathematical Statistics, Linear Algebra, Calculus and Functional Analysis.
-\item \textbf{Computer Science:} Algorithms and Data Structures, C++, Databases (PostgreSQL), Python.
-\item \textbf{Physics/Engineering:} Introduction to Robotics (O. Bulichev), Theoretical Mechanics.
+\item \textbf{UNITAS (3D World Action Model, 1.7B parameters).} Deployed the model, compared two checkpoints under different lighting, and ran paired tests with a lateral push, reduced friction, and partial occlusion.
+\item \textbf{Identified a blind spot in LIBERO's success metric.} In a low-friction trial, the robot lost its grip on the target mug. On the second approach, the gripper pressed a neighbouring mug against the table with \textbf{61~N} of force in a recorded MuJoCo frame. LIBERO counted the episode as a success. The regrasp and incidental contact fell outside the metric.
+\item Implemented MuJoCo episode recording and local replay. Compared SceneFlow predictions with ground-truth 3D trajectories from the simulator and tested the model on my own RGB video with estimated depth.
+\item \textbf{Open-source contribution.} Ran UNITAS inference in FP32 on a Colab T4 by manually disabling BF16 autocast. Added a \texttt{--precision} option with \texttt{auto}, \texttt{bf16}, and \texttt{fp32} modes and opened \href{https://github.com/DexForce/UNITAS/pull/4}{PR \#4 in DexForce/UNITAS}.
 \end{itemize}
 
-\section*{Experience and projects}
-\entry{\parbox[t]{0.65\textwidth}{UNITAS: investigating a 3D World-Action Model for robotic manipulation}}{November 2026 -- present}{Research project}{}
-\projlink{https://github.com/leonidnn/unitas-wam-evaluation.git}{See the code}{github.com/leonidnn/unitas-wam-evaluation}
-\begin{itemize}[leftmargin=*,nosep]
-\item Deployed UNITAS, a 1.7B-parameter model for generating robot actions and predicting object motion in 3D.
-\item Prepared a reproducible policy evaluation in LIBERO: compared lighting conditions using matched initial states, compared checkpoints, and measured inference latency.
-\item Implemented simulation episode recording and local replay in MuJoCo from arbitrary viewpoints without rerunning the neural network.
-\item Evaluated model transfer to a custom scene: prepared input from RGB video with LLM-estimated depth and compared projected predicted trajectories against held-out frames.
-\end{itemize}
 \entrygap
+
+\entry{MIPT CCM, RL agent for RGB-D object grasping}{September 2026 -- October 2026}{Research project, Isaac Sim / Isaac Lab, UR10e}{Dolgoprudny, Russia}
+\projlink{https://github.com/leonidnn/isaac-rgbd-grasping}{Watch the video and view the code}{github.com/leonidnn/isaac-rgbd-grasping}
+\begin{itemize}[leftmargin=*,nosep]
+\item Built a parallel Isaac Sim environment with eight tables and randomised object positions and orientations. A trial took 1--2 seconds in the fast environment, compared with 1--2 minutes with a full robot-arm approach.
+\item Trained a U-Net agent that scores grasp points for eight angles from depth maps. Grasp success reached 93\% and 89\% on two objects in the fast environment, and 18/20 and 19/20 with a full approach. SAC did not learn the task within 5,700 attempts.
+\item Built a UR10e motion planner with batched inverse kinematics and collision checking. Contact sensors showed the wrist camera pressing against the table with up to 1,000~N during a side grasp, so I switched to top-down grasps.
+\item Compared six fine-tuning strategies at the same training budget. A single network with FiLM and replay scored 89--94\% across three objects. Success on the new object rose from 42\% to 94\%. With standard fine-tuning, success on previous objects dropped to 39--56\%.
+\item Fixed a rendering bug that passed the previous scene's RGB frame to the agent. Wrote a Vulkan layer for GPU selection on a shared server.
+\end{itemize}
+
+\newpage
 
 \entry{Pet or Threat, behaviour of a Unitree Go1 quadruped robot}{October 2026}{Personal project, MuJoCo}{Moscow, Russia}
 \projlink{https://leonidnn.github.io/pet-or-threat-site/}{Watch the video}{leonidnn.github.io/pet-or-threat-site}
 \begin{itemize}[leftmargin=*,nosep]
-\item Implemented autonomous behaviour selection for a simulated quadruped robot without external commands: guarding, play and social interaction, waiting for its owner, and rest.
-\item The decision module receives perception data and generates high-level movement and gaze commands; pretrained RL policies handle locomotion. The module is simulator-independent; adapting it to another robot requires replacing the low-level controller.
+\item Implemented autonomous behaviour selection for Unitree Go1 in MuJoCo on top of pretrained RL locomotion policies. The decision module takes perception data and generates high-level movement and gaze commands.
 \end{itemize}
+
 \entrygap
 
-\entry{MIPT CCM, RL agent for RGB-D object grasping}{September 2026 -- October 2026}{Research project, Isaac Sim, UR10e}{Moscow, Russia}
-\projlink{https://github.com/leonidnn/isaac-rgbd-grasping}{Watch the video and view the code}{github.com/leonidnn/isaac-rgbd-grasping}
+\entry{Sber, Sber Eapteka (Recommender Systems Team)}{July 2024 -- November 2024}{Data Scientist}{Moscow, Russia}
 \begin{itemize}[leftmargin=*,nosep]
-\item Built an Isaac Sim environment for grasp training with object randomization. Developed a custom Vulkan layer for explicit GPU selection without using other devices on a shared multi-user server.
-\item Trained an RL agent: a network estimates grasp success for each point and angle from a depth map, and the agent selects the highest-scoring option.
-\item Evaluation in new random poses with a full manipulator approach yielded 18/20 and 19/20 successful grasps on two objects. SAC did not learn the task within 5.7k attempts.
-\item Evaluated skill transfer to a challenging deformable object (a bag) and compared fine-tuning strategies that preserve performance on previous objects. The best tested approach used two networks switched by object type: 88\% on the new object versus 42\% without fine-tuning, and 95\% on previous objects.
-\item Identified a rendering artefact that distorted training and corrected the setup.
+\item Worked on Sber Eapteka's recommender system. Fine-tuned candidate-retrieval models in PyTorch and evaluated them using offline metrics. Built PySpark data marts from raw clickstream data.
 \end{itemize}
+
 \entrygap
 
 \entry{NB-Technologies, Hybrid Solver}{September 2025 -- November 2025}{LLM developer}{Moscow, Russia}
-\projlink{https://huggingface.co/spaces/leonid-nn/hybrid-solver}{Try the solver}{huggingface.co/spaces/leonid-nn/hybrid-solver}
 \projlink{https://github.com/leonidnn/hybrid-solver}{See the code}{github.com/leonidnn/hybrid-solver}
 \begin{itemize}[leftmargin=*,nosep]
-\item Developed a mathematical problem solver that verifies answers and abstains from returning a result when verification fails.
-\item Compared language-model reasoning, exact computation in SymPy, and a numerical check. The solver returns an answer if at least two methods produce results, all returned results agree, and one comes from exact computation.
+\item Built a maths solver that compares language-model reasoning, exact computation in SymPy, and a numerical check. It returns an answer when at least two methods produce results, all returned results agree, and one comes from exact computation.
 \end{itemize}
+
 \entrygap
 
-\entry{Cool Deal, wearable climate-control systems}{December 2024 -- September 2025}{Founder, project lead}{Moscow, Russia}
+\entry{Cool Deal, wearable climate-control systems}{December 2024 -- September 2025}{Founder, team lead}{Moscow, Russia}
 \begin{itemize}[leftmargin=*,nosep]
-\item Led a team of 5 spanning engineering and sales from the initial idea to a working prototype of a wearable climate-control system.
-\item Designed and built prototypes: CAD, sensors, microcontroller firmware, and bench testing.
-\item Secured a 1M rouble ``Student Startup'' grant for R\&D and testing.
-\item Handled sales and carried out 2 pilot deployments. Decided to close the project based on the results of hypothesis testing.
+\item Led a five-person team. We took a prototype from CAD and firmware to bench testing, ran two pilot deployments, and secured a one-million-rouble Student Startup grant.
 \end{itemize}
-\entrygap
 
-\entry{Sber (Recommender Systems Team / Amazme)}{July 2024 -- November 2024}{Data Scientist}{Moscow, Russia}
-\begin{itemize}[leftmargin=*,nosep]
-\item Built PySpark data marts from raw clickstream.
-\item Fine-tuned and validated candidate-retrieval models for a recommender system in PyTorch using offline metrics.
-\item Traced the causes of recommender-system anomalies from bug reports and developed unit tests.
-\end{itemize}
-\vspace{0.2cm}
+\section*{Education}
 
-\section*{Technical skills}
+\textbf{Moscow Institute of Physics and Technology (MIPT)} \hfill \textit{2023 -- 2027} \\
+\textit{BSc in Applied Mathematics and Physics, School of Applied Mathematics and Computer Science} \\
+Dolgoprudny, Russia
+
+\vspace{0.1cm}
 \begin{itemize}[leftmargin=*,nosep]
-\item Python (NumPy, SciPy, PyTorch, Matplotlib, PySpark, SymPy), PostgreSQL, Git, Pytest, Linux, \LaTeX, Docker, ROS2, NVIDIA Isaac Sim / Isaac Lab, MuJoCo.
-\item English~-- C1 (TOEFL iBT 107).
+\item \textbf{RL and machine learning.} UC Berkeley CS285, Deep Reinforcement Learning (Sergey Levine, self-study), optimization methods in ML (D. Merkulov), Machine Learning 1 (R. Neychev).
+\item \textbf{Robotics.} Introduction to Robotics (O. Bulichev). Hands-on work with UR5 and JetBot, sim-to-real transfer, and a ROS 2 block-stacking task. Theoretical Mechanics.
+\item \textbf{Mathematics.} Probability theory, stochastic processes, mathematical statistics, linear algebra, calculus, and functional analysis.
 \end{itemize}
+
+\section*{Technical Skills}
+
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{Programming.} Python, PyTorch, NumPy, SciPy.
+\item \textbf{Generative models and post-training.} DDPM, Flow Matching for policies and World Action Models, DPO, LoRA.
+\item \textbf{Simulation and robotics.} NVIDIA Isaac Sim, Isaac Lab, MuJoCo, ROS 2.
+\item \textbf{Tools.} Git, Linux, Docker, Pytest, \LaTeX.
+\item \textbf{English.} C1 (TOEFL iBT 107).
+\end{itemize}
+
 \end{document}
